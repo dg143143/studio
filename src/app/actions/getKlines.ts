@@ -16,7 +16,7 @@ const timeframeToInterval = {
   '1d': '1d',
 };
 
-export const getKlines = async (symbol: string, timeframe: Timeframe): Promise<any[]> => {
+export const getKlines = async (symbol: string, timeframe: Timeframe): Promise<Kline[]> => {
   const apiInterval = timeframeToInterval[timeframe] || '15m';
   const url = `https://api.binance.com/api/v3/klines?symbol=${symbol}&interval=${apiInterval}&limit=500`;
 
